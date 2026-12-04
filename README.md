@@ -8,7 +8,7 @@
 | :--- | :--- | :--- | :--- |
 | **Member A** | Aizaz Rafique | 2024079 | PIC18 firmware (`firmware/pic18_node/`), MPLAB X builds |
 | **Member B** | Shayan Rizwan | 2024585 | ESP32 FreeRTOS gateway (`firmware/esp32_gateway/`), Wokwi sim |
-| **Member C** | [Muhammad Abdullah] | 2024318 | Proteus simulation, hardware/wiring, repo & docs |
+| **Member C** | Muhammad Abdullah | 2024318 | Proteus simulation, hardware/wiring, repo & docs |
 
 *(Note: Viva evaluation is individual. Every member reviews pull requests from other modules and must be able to explain every file in this repository.)*
 
