@@ -1,0 +1,15 @@
+# Engineering Decision Log — ThermoGuard
+
+This log records key architecture trade-offs, scope cuts, and defect resolutions made during development.
+
+| ID | Date | Decision | Alternatives Considered | Rationale |
+| :--- | :--- | :--- | :--- | :--- |
+| **DEC-01** | 2026-12-04 | **Hybrid PIC18F4550 + ESP32 Architecture** | ESP32-only; PIC18-only | Keeps 100% of graded Microcontroller Interfacing topics on PIC18 (and enables full Proteus simulation for M1), while using ESP32 as a UART-attached FreeRTOS WiFi gateway. |
+| **DEC-02** | 2026-12-04 | **LM35 + 10 kΩ Potentiometer on PIC18 ADC** | Bosch BME280 over I2C | Eliminates local counterfeit BMP280 risk (wrong Chip ID `0x58`, no humidity), exercises 2-channel ADC muxing, and provides an interactive LM35 + pot simulation in Proteus. |
+| **DEC-03** | 2026-12-04 | **9600 bps UART (`SPBRG=207` at 8 MHz)** | 115200 bps | At 8 MHz, 9600 bps gives only **+0.16% baud error** (vs. +2.12% at 115200). Our 24-byte frame takes ~25 ms once per second (2.5% link load), so reliability beats raw speed. |
+| **DEC-04** | 2026-12-04 | **1.0 °C Alarm Hysteresis (`alarm_update()`)** | Single threshold comparison (`T >= Lim`) | PIC18 10-bit ADC at 5 V steps in `0.49 °C` increments on an LM35. Without a 1.0 °C deadband, 1-LSB noise causes continuous buzzer chatter right at the threshold. |
+| **DEC-05** | 2026-12-04 | **Arduino-ESP32 + SoftAP-Only (`192.168.4.1`)** | ESP-IDF; WiFi STA + SoftAP fallback | Arduino-ESP32 runs native FreeRTOS underneath while avoiding CMake/menuconfig overhead on a tight deadline. SoftAP-only removes lab router/hotspot dependency and AP-isolation failures. |
+| **DEC-06** | 2026-12-04 | **Bidirectional BSS138 Level Shifter (5 V <-> 3.3 V)** | Direct connection; resistor divider only | Direct 5 V damages ESP32 3.3 V GPIO. A BSS138 module also boosts ESP32 3.3 V TX to 5 V to meet PIC18F4550 `RC7` Schmitt Trigger `VIH >= 4.0 V` (needed for Stretch S1). |
+| **DEC-07** | 2026-12-04 | **NMEA-Style XOR Checksum** | CRC-16; no checksum | Detects single-bit corruption with 5 lines of C and zero lookup tables on PIC18, and is easy to verify manually during viva. Trade-off (misses paired identical bit-flips) is documented. |
+| **DEC-08** | 2026-12-04 | **Cut FPGA, RTC, MQTT, OTA, `/history`; Defer `$SET`, Chart, EEPROM to S1–S3** | Full feature list before M1 | Protects Milestone 1 (Mon 7 Dec) and Milestone 2 (Mon 14 Dec) by locking down a rock-solid core first (2 FreeRTOS tasks + 1 Mutex) before adding optional stretch features. |
+| **DEC-09** | 2026-12-04 | **Firmware Defect Prevention (RCREG, `\r`/`\n`, Stack Units)** | Original draft code | Fixed UART RX lockup (must read `RCREG` before returning to clear `RCIF`), accepted both `\r` and `\n` for Proteus/Wokwi compatibility, and corrected ESP32 `uxTaskGetStackHighWaterMark()` label to **bytes**. |

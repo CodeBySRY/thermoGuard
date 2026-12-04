@@ -1,0 +1,18 @@
+# MPLAB X generated build folders (ignore these, KEEP nbproject/project.xml & configurations.xml)
+**/build/
+**/dist/
+**/debug/
+**/nbproject/private/
+*.o
+*.d
+*.p1
+
+# Proteus temporary/backup files
+*.pdsbak
+*Last Loaded*.pdsprj
+*.DBK
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
