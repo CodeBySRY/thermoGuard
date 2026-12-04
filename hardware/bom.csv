@@ -1,0 +1,20 @@
+Item,Specification,Qty_Needed,Qty_Buy_With_Spares,Est_Unit_PKR,Est_Total_PKR,Status,Notes
+PIC18 MCU,PIC18F4550 (40-pin DIP),1,2,1100,2200,Pending,Verify exact lab IC part number
+ESP32 Board,ESP32 DevKit V1 (WROOM-32),1,2,1300,2600,Pending,Standard 30-pin or 38-pin DevKit
+Level Shifter,4-Ch Bidirectional BSS138 (5V to 3.3V),1,2,125,250,Pending,Protects ESP32 RX and boosts TX for PIC RC7
+Temperature Sensor,LM35DZ (TO-92),1,3,150,450,Pending,Buy spares (easy to wire backward)
+LCD Display,16x2 Parallel LCD (HD44780) + header,1,1,400,400,Pending,4-bit mode on PORTD
+Potentiometers,10 kOhm Rotary Potentiometer,2,3,40,120,Pending,1 for AN1 aux input + 1 for LCD contrast
+Crystal Oscillator,8 MHz HC-49S Crystal,1,2,30,60,Pending,Required for +0.16% baud error at 9600 bps
+Crystal Capacitors,22 pF Ceramic Capacitor,2,6,10,60,Pending,Load caps for 8 MHz crystal
+Active Buzzer,5V Active Piezo Buzzer,1,2,50,100,Pending,Driven via NPN transistor (not directly from PIC pin)
+NPN Transistor,BC547 or 2N2222,1,3,15,45,Pending,Low-side switch for 5V buzzer
+LEDs,5mm Red (Alarm) and Green (Heartbeat),2,6,10,60,Pending,330 Ohm series resistors
+Push Buttons,4-Pin Tactile Momentary Switch,3,6,15,90,Pending,UP (RB0) + DOWN (RB1) + RESET (MCLR)
+Resistors,1/4W Assorted (220R 330R 1k 2.2k 10k),12,40,4,160,Pending,Pull-ups LEDs buzzer base and LCD backlight
+Decoupling Capacitors,100 nF Ceramic + 100 uF 16V Electrolytic,6,14,10,140,Pending,Prevents buzzer noise from corrupting LM35 ADC
+Breadboards,830-Point Full-Size Breadboard,2,2,350,700,Pending,Board 1 = PIC18 (5V) | Board 2 = ESP32 (3.3V)
+Jumper Wires,Male-to-Male Colour-Coded Wires,1,2,250,500,Pending,Follow pinmap.md colour scheme
+Power & Cables,Micro-USB Data Cable + 5V Supply (MB102/USB),2,2,250,500,Pending,Do NOT connect the two +5V rails together (GND only)
+USB-to-TTL Adapter,CP2102 or CH340G (Debug / Backup),1,1,300,300,Pending,For testing PIC18 UART directly on laptop
+PIC Programmer,PICkit 3 or PICkit 4,1,1,0,0,Lab Borrow,Confirm weekend access with lab engineer
